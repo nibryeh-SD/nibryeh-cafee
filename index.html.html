@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nibryeh Café — كافيه نبريه</title>
+  <meta name="description" content="Nibryeh Café — المقهى الرقمي المبتكر | Digital Cafe | قوائم، حجوزات، شراكات" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#f97316; /* orange */
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Cairo',system-ui,Segoe UI,Roboto; margin:0; background:linear-gradient(180deg,#071023 0%, #071623 100%); color:#e6eef8; -webkit-font-smoothing:antialiased}
+    a{color:var(--accent); text-decoration:none}
+    .container{max-width:1100px;margin:32px auto;padding:20px}
+
+    /* header */
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffb86b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#071023}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a.cta{background:var(--accent);color:#071023}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:28px;align-items:center}
+    .hero-card{background:var(--card);padding:28px;border-radius:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .hero h1{margin:0 0 8px 0;font-size:30px}
+    .hero p{margin:8px 0 18px;color:var(--muted)}
+    .actions{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+    .btn.transparent{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+    /* menu */
+    .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+    .menu-item{background:var(--glass);padding:12px;border-radius:12px}
+    .price{font-weight:700}
+
+    /* about + partnerships */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+    .card{background:var(--card);padding:18px;border-radius:14px}
+
+    /* contact */
+    footer{margin-top:28px;display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+    .contact-list{display:flex;flex-direction:column;gap:8px}
+
+    /* responsive */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr;}
+      .split{grid-template-columns:1fr}
+      .menu-grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:600}
+    input,textarea{width:100%;padding:10px;border-radius:8px;background:#071422;border:1px solid rgba(255,255,255,0.03);color:inherit}
+    label{font-weight:600;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">NB</div>
+        <div>
+          <div style="font-weight:700;font-size:18px">Nibryeh Café</div>
+          <div class="muted" style="font-size:13px">المقهى الرقمي — Digital Café</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#menu">المينيو</a>
+        <a href="#about">عنّا</a>
+        <a href="#partners">شراكات</a>
+        <a href="#contact" class="cta">اتصل بنا</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1>قهوة. تجربة رقمية. مقهى متصل.</h1>
+        <p class="muted">مرحبا بك في Nibryeh Café — الدمج بين التصميم الدافئ والتجربة التقنية. شاشة تفاعلية، نظام حجز ذكي، وموسيقى مخصصة لكل طاولة.</p>
+        <div class="actions">
+          <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">احجز طاولة</button>
+          <a class="btn transparent" href="#menu">عرض المينيو</a>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="pill">فرع المدينة المنورة</div>
+          <div style="margin-top:8px;color:var(--muted)">افتتاح قريب — الفرع الثالث في المملكة المتحدة</div>
+        </div>
+
+        <div style="margin-top:18px">
+          <h3 style="margin:0 0 8px 0">قائمة مختارة</h3>
+          <div class="menu-grid">
+            <div class="menu-item">
+              <div style="display:flex;justify-content:space-between;align-items:center"><div>قهوة اسبريسو</div><div class="price">35 ج.م</div></div>
+              <div class="muted" style="font-size:13px">حبوب مختارة — تحضير محترف</div>
+            </div>
+            <div class="menu-item">
+              <div style="display:flex;justify-content:space-between;align-items:center"><div>كابتشينو</div><div class="price">45 ج.م</div></div>
+              <div class="muted" style="font-size:13px">رغوة مخملية</div>
+            </div>
+            <div class="menu-item">
+              <div style="display:flex;justify-content:space-between;align-items:center"><div>تشيز كيك</div><div class="price">90 ج.م</div></div>
+              <div class="muted" style="font-size:13px">حجم للطلبات الفردية</div>
+            </div>
+            <div class="menu-item">
+              <div style="display:flex;justify-content:space-between;align-items:center"><div>ساندوتش النبريه</div><div class="price">120 ج.م</div></div>
+              <div class="muted" style="font-size:13px">مناسب للظهر</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside style="border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#082033,#062033);box-shadow:0 10px 40px rgba(2,6,23,0.6)">
+        <!-- showcase area for images / device mockups -->
+        <div style="padding:18px">
+          <h3 style="margin:0 0 8px 0">لماذا نحن؟</h3>
+          <ul class="muted" style="padding-left:18px;margin:0">
+            <li>تجربة رقمية للطاولة: شاشة تفاعلية ومينيو رقمي</li>
+            <li>شبكة آمنة لعملائنا — تصميم سيبر سيكيوريتي</li>
+            <li>شراكات مع علامات تقنية لأجهزة مخصصة داخل الكافيه</li>
+          </ul>
+
+          <div style="margin-top:14px">
+            <button class="btn" onclick="openWhatsApp()">راسلنا على واتساب</button>
+            <a class="btn transparent" href="#partners">شراكات</a>
+          </div>
+        </div>
+        <div style="height:220px;background-image:url('https://picsum.photos/seed/nibryeh/800/600');background-size:cover;background-position:center"></div>
+      </aside>
+    </section>
+
+    <section id="about" class="split">
+      <div class="card">
+        <h3>قصتنا</h3>
+        <p class="muted">Nibryeh Café هو مشروع تخرج تحوّل إلى فكرة عمل — مزيج من الكافيه الدافئ وتجربة رقمية مبتكرة. هدفنا: خلق مكان يلتقي فيه الناس مع التكنولوجيا بأمان وأناقة.</p>
+
+        <h4 style="margin-top:10px">ما نقدمه</h4>
+        <ul class="muted">
+          <li>مينيو رقمي متكامل</li>
+          <li>نظام حجز وإدارة طاولات</li>
+          <li>شبكة آمنة للأجهزة داخل المقهى</li>
+        </ul>
+      </div>
+
+      <div class="card" id="partners">
+        <h3>شراكات محتملة</h3>
+        <p class="muted">نرحب بالشركات التقنية والشركاء التجاريين. نموذج عرض للشراكة متاح: طلب أجهزة مخصصة (تابلت، شاشات عرض) ودمج برمجياتنا.</p>
+        <h4 style="margin-top:10px">مستند للتقديم</h4>
+        <p class="muted">نستطيع تقديم برزنتيشن تقني بأرقام، تكلفة الأجهزة، وخطة نشر. أرسل لنا بريدًا إلكترونيًا أو تواصل عبر واتساب.</p>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <a class="pill" href="#contact">اطلب برزنتيشن</a>
+          <a class="pill" href="#contact">احصل على عرض أسعار</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" style="margin-top:22px">
+      <h3>قائمة كاملة</h3>
+      <div class="card" style="margin-top:10px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <!-- repeated items: in production populate from JSON or CMS -->
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02)">
+            <div>
+              <div style="font-weight:700">موكا الإسبرسو</div>
+              <div class="muted" style="font-size:13px">نكهة شوكولاتة خفيفة</div>
+            </div>
+            <div class="price">55 ج.م</div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02)">
+            <div>
+              <div style="font-weight:700">شاي أخضر بالنعناع</div>
+              <div class="muted" style="font-size:13px">عضوي ومبرد</div>
+            </div>
+            <div class="price">40 ج.م</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:22px">
+      <h3>تواصل معنا</h3>
+      <div class="card" style="display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:10px">
+        <div>
+          <form onsubmit="submitForm(event)">
+            <label>الاسم</label>
+            <input id="name" placeholder="اكتب اسمك" required>
+            <label style="margin-top:10px">بريد إلكتروني</label>
+            <input id="email" type="email" placeholder="email@domain.com" required>
+            <label style="margin-top:10px">الرسالة</label>
+            <textarea id="message" rows="4" placeholder="كيف نقدر نساعد؟" required></textarea>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn" type="submit">أرسل</button>
+              <button type="button" class="btn transparent" onclick="openWhatsApp()">واتساب</button>
+            </div>
+          </form>
+
+          <div style="margin-top:12px;color:var(--muted)">أو اتصل بنا على: <a href="tel:+201234567890">+20 123 456 7890</a></div>
+        </div>
+
+        <div>
+          <h4>موقعنا</h4>
+          <p class="muted">المدينة المنورة — العنوان الدقيق سيتم تحديثه عند الافتتاح</p>
+          <div style="border-radius:12px;overflow:hidden;margin-top:8px">
+            <!-- replace src with your Google Maps embed -->
+            <iframe style="border:0;width:100%;height:200px" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d..." referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> Nibryeh Café — كل الحقوق محفوظة</div>
+      <div class="contact-list">
+        <div>البريد: <a href="mailto:hello@nibryehcafe.com">hello@nibryehcafe.com</a></div>
+        <div>واتساب: <a href="#" onclick="openWhatsApp()">ابدأ محادثة</a></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      // simple mailto fallback — replace with server endpoint in production
+      const subject = encodeURIComponent('رسالة من موقع Nibryeh — ' + name);
+      const body = encodeURIComponent(message + '\n\n' + 'البريد: ' + email);
+      window.location.href = `mailto:hello@nibryehcafe.com?subject=${subject}&body=${body}`;
+    }
+
+    function openWhatsApp(){
+      // replace with your number in international format
+      const number = '+201234567890';
+      const text = encodeURIComponent('مرحبًا! أريد معرفة المزيد عن Nibryeh Café.');
+      window.open(`https://wa.me/${number.replace(/\+/,'')}/?text=${text}`,'_blank');
+    }
+  </script>
+
+  <!-- Deployment notes (remove from production if you prefer):
+    - Rename this file to index.html and upload to any static hosting: GitHub Pages, Netlify, Vercel.
+    - To make the menu editable: fetch a JSON file and render with JS or connect to a CMS (NetlifyCMS, Contentful).
+    - For reservations and contact: implement a server endpoint or use services like Formspree / Getform.
+    - Replace Google Maps iframe src with your place's embed URL.
+    - Replace phone/email placeholders with your real contacts.
+  -->
+</body>
+</html>
